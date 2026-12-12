@@ -822,6 +822,31 @@ time {
   text-decoration: underline;
 }
 
+/* Home page fake ad banner (from ajayyy/SponsorBlockSite, MIT License) */
+.sam-altman {
+  margin-top: auto;
+  padding-top: 3rem;
+  display: flex;
+  justify-content: center;
+  line-height: 0;
+}
+
+.sam-altman a {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.sam-altman a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sam-altman img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 /* Footer */
 footer {
   margin-top: auto;
@@ -998,5 +1023,10 @@ footer {
 
   .social-handle {
     grid-column: 2;
+  }
+
+  .sam-altman {
+    margin-top: 2.5rem;
+    padding-top: 0;
   }
 }
