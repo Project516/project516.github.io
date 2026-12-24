@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1320">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
+    <meta name="theme-color" content="#d5e3fb">
 
     <title>project516 | Open Source Developer & Blog</title>
     <meta name="description" content="project516 is an open source developer building Java apps, Minecraft shaders, and web tools. Blog covering gaming, Linux, iOS, and open source software.">
@@ -76,58 +75,144 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Fira+Code:wght@400;500&family=Karla:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&family=Funnel+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="home.css">
 </head>
 
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <nav aria-label="Main navigation">
-        <div class="sidenav">
-            <div class="sidenav-links" id="sidenav-links">
-                <a href="index.html" class="sidenav-brand">Home</a>
-                <a href="projects.html">Projects</a>
-                <a href="blog.html">Blog</a>
-                <a href="about.html">About</a>
-            </div>
-            <button type="button" class="sidenav-toggle" aria-controls="sidenav-links" aria-expanded="true" aria-label="Collapse sidebar">
-                <svg class="sidenav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-                <span class="sidenav-toggle-text">Collapse</span>
-            </button>
-        </div>
-    </nav>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="open">
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="blog.html">Blog</a><a href="#about">About</a><a href="https://github.com/Project516">GitHub</a></nav>
+  <div class="view" id="forest"><img src="assets/home/birch.webp" width="1600" height="940" alt="A Minecraft birch forest rendered with the retroview shader"><canvas class="px" aria-hidden="true"></canvas><canvas class="px" id="leaves" aria-hidden="true"></canvas><button id="motion" hidden>Pause animation</button></div>
+  <div class="cut">
+    <h1>I'm project516. I build open source software, from a JVM to a Minecraft shader.</h1>
+    <p class="lead">This forest is Minecraft running my shader, retroview.</p>
+    <div class="links"><a class="go" href="#work">See the projects</a><a href="#rest">Jump to the full list</a></div>
+  </div>
+</header>
+<main id="work">
+  <section class="room java">
+    <div class="split"><h2>A Java machine, written in TypeScript</h2>
+    <div><p>java-web runs Java 25 in the browser, on the real OpenJDK class library. It even runs javac, so this demo compiles your code without a server.</p>
+    <div class="links"><a class="go" href="https://java-web.project516.dev/">Run Java in your browser</a><a href="https://www.npmjs.com/package/@project516/java-web">npm</a><a href="https://github.com/Project516/java-web">GitHub</a></div></div></div>
+    <div class="fig" id="f-java"><img loading="lazy" src="assets/home/jweb.webp" width="960" height="528" alt="The java-web demo after compiling and running Hello World with javac in a browser tab"></div>
+  </section>
 
-    <main id="main-content">
-        <div class="main">
-            <h1>Hi, I'm project516.</h1>
+  <section class="room retro">
+    <div class="top">
+      <h2>retroview</h2>
+      <div><p>A Minecraft shader I built for fun, with 77,000+ downloads. I wanted a retro look that felt different from the usual options.</p>
+      <div class="links"><a class="go" href="https://modrinth.com/shader/retroview">Get it on Modrinth</a><a href="https://www.curseforge.com/minecraft/shaders/retroview">CurseForge</a></div></div>
+    </div>
+    <div class="stage" id="stage">
+      <img class="on" src="assets/home/village.webp" alt="A village by the ocean in retroview">
+      <img src="assets/home/nether.webp" alt="The Nether in retroview">
+      <img src="assets/home/taiga.webp" alt="A taiga path in retroview">
+      <img src="assets/home/birch.webp" alt="A birch forest in retroview">
+      <canvas id="dissolve" aria-hidden="true"></canvas>
+    </div>
+    <div class="scenes" id="scenes" role="group" aria-label="Choose a scene">
+      <button aria-pressed="true"><img src="assets/home/village.webp" alt=""><span>Village</span></button>
+      <button aria-pressed="false"><img src="assets/home/nether.webp" alt=""><span>Nether</span></button>
+      <button aria-pressed="false"><img src="assets/home/taiga.webp" alt=""><span>Taiga</span></button>
+      <button aria-pressed="false"><img src="assets/home/birch.webp" alt=""><span>Birch forest</span></button>
+    </div>
+  </section>
 
-            <section class="about-intro">
-                <p>
-                    Open source developer and contributor.
-                </p>
-                <p>
-                    Find me on <a href="https://github.com/Project516" target="_blank" rel="noopener noreferrer">GitHub</a>, browse the <a href="projects.html">Projects</a> page, or read my <a href="blog.html">Blog</a> for whatever I've been into lately.
-                </p>
-            </section>
+  <section class="room frc">
+    <div class="fig" id="f-frc"><img loading="lazy" src="assets/home/frcsim.webp" width="1500" height="804" alt="frc-dev-wasm with robot code, a finished build, the simulator field and Glass in one browser tab"></div>
+    <div class="split"><h2>Robot code in a browser tab</h2>
+    <div><p>frc-dev-wasm is a full FRC development environment. Edit a WPILib project in VS Code, compile it and simulate the robot, without installing anything. It is in alpha.</p>
+    <div class="links"><a class="go" href="https://frcdev.project516.dev/">Open the editor</a><a href="https://github.com/Project516/frc-dev-wasm">GitHub</a></div></div></div>
+  </section>
 
-            <section class="skills">
-                <h2>What I work with</h2>
-                <ul>
-                    <li>Java + Gradle apps</li>
-                    <li>Raspberry Pi &amp; self-hosting</li>
-                    <li>GNU/Linux (Fedora)</li>
-                    <li>Docker &amp; containers</li>
-                    <li>Web development</li>
-                    <li>Open source contribution</li>
-                </ul>
-            </section>
-        </div>
-    </main>
+  <section class="room web">
+    <h2>Desktop tools that run in a browser tab</h2>
+    <div class="big">
+      <div class="fig" id="f-ff"><img loading="lazy" src="assets/home/ffdocs.webp" width="1200" height="750" alt="The ffmpeg.wasm site, with a converter that runs in the page"></div>
+      <div><h3>ffmpeg.wasm</h3><p>FFmpeg for the browser and Node.js. My fork, updated to FFmpeg 9.</p>
+      <div class="links"><a class="go" href="https://project516.dev/ffmpeg.wasm/">Try the playground</a><a href="https://www.npmjs.com/package/@project516/ffmpeg-wasm">npm</a><a href="https://github.com/Project516/ffmpeg.wasm">GitHub</a></div></div>
+    </div>
+    <div class="two">
+      <div><img loading="lazy" class="prow" src="assets/home/shiptitle.png" width="537" height="181" alt="Ship of Harkinian"><h3>Shipwright</h3><p>The Ocarina of Time PC port, built for WebAssembly. Bring your own ROM.</p>
+      <div class="links"><a class="go" href="https://soh.project516.dev/">Play in browser</a><a href="https://github.com/Project516/Shipwright">GitHub</a></div></div>
+      <div class="duo"><div class="fig" id="f-yt"><img loading="lazy" src="assets/home/ytdlp.webp" width="560" height="560" alt="The yt-dlp-wasm demo after downloading a Blender trailer"></div>
+      <div><h3>yt-dlp-wasm</h3><p>yt-dlp running locally in your browser. No yt-dlp server needed, just a small CORS proxy.</p>
+      <div class="links"><a class="go" href="https://yt-dlp-wasm.project516.dev">Open the demo</a><a href="https://github.com/Project516/yt-dlp-wasm">GitHub</a></div></div></div>
+    </div>
+  </section>
 
-    <footer>
-        <p>&copy; <span id="year">2026</span> project516</p>
-    </footer>
-    
-    <script src="script.js"></script>
+  <section class="room ev3">
+    <h2>Debian 13 on a LEGO MINDSTORMS EV3</h2>
+    <pre id="apt">sudo apt-get install ev3dev-trixie</pre>
+    <div class="split"><p>I rebuilt the ev3dev kernel, drivers and tools for Debian trixie and put them in an apt repository. It is an unofficial build.</p>
+    <div class="links"><a class="go" href="https://project516.dev/ev3dev-apt/">Set up an EV3</a><a href="https://github.com/Project516/ev3dev-apt">GitHub</a></div></div>
+  </section>
+
+  <section class="room spec">
+    <h2>Software for Spectrum 3847</h2><p class="lead">Two apps and the robot code for an FRC team's 2026 season.</p>
+    <div class="map" tabindex="0" role="group" aria-label="Field map"><div class="fig" id="f-field"><img loading="lazy" src="assets/home/field.webp" width="1500" height="727" alt="Top view of the 2026 REBUILT field, from the strategy app"><svg viewBox="0 0 1500 727" aria-hidden="true"><path id="route" d="M250 300C190 200 260 85 455 85S700 90 740 200S760 460 745 560S620 650 455 645S215 600 225 470S260 390 330 370"/><g id="bot"><rect x="-32" y="-28" width="64" height="56"/><path d="M4-12 20 0 4 12"/></g></svg></div></div>
+    <div class="apps">
+      <div><h3>Spectrum Strategy</h3><p>Strategy board, scouting and prematch in one app, used through a competition.</p><div class="links"><a class="go" href="https://github.com/Spectrum3847/spectrum-strategy/releases">Download Strategy</a><a href="https://github.com/Spectrum3847/spectrum-strategy">GitHub</a></div></div>
+      <div><h3>Spectrum Pit</h3><p>Inventory, packing, borrowed tools and pit staffing. Works offline and syncs later.</p><div class="links"><a href="https://github.com/Spectrum3847/spectrum-pit/releases">Download Pit</a><a href="https://github.com/Spectrum3847/spectrum-pit">GitHub</a></div></div>
+      <div><h3>2026 robot code</h3><p>Runs all five robots from one codebase, on WPILib.</p><div class="links"><a href="https://spectrum3847.github.io/2026-Spectrum/">Read the code</a><a href="https://github.com/Spectrum3847/2026-Spectrum">GitHub</a></div></div>
+    </div>
+  </section>
+
+  <section class="room fuel">
+    <div class="t"><h2>rebuilt-fuel</h2><p class="lead">Two YOLO models that find this ball, the 2026 REBUILT game piece.</p>
+      <div class="bars" role="img" aria-label="Accuracy in mAP50: my 54 images about 97 percent, public dataset 85 percent">
+        <div><span>My 54 hand-annotated images: about 97% mAP50</span><i style="width:97%"></i></div>
+        <div class="pub"><span>Public dataset: 85% mAP50</span><i style="width:85%"></i></div>
+      </div>
+      <div class="links"><a class="go" href="https://huggingface.co/spaces/project516/rebuilt-fuel-demo">Try the demo</a><a href="https://huggingface.co/project516/rebuilt-fuel-model">Model</a><a href="https://huggingface.co/datasets/project516/rebuilt-fuel-dataset">Dataset</a><a href="https://github.com/Project516/rebuilt-fuel">GitHub</a></div>
+    </div>
+    <div class="pic"><div class="fig" id="f-fuel"><img loading="lazy" src="assets/home/fuel.webp" width="700" height="700" alt="The model's box around a yellow fuel ball, with its confidence score"></div></div>
+  </section>
+
+  <section class="room desk">
+    <div class="row"><img loading="lazy" src="assets/home/clip.webp" width="1200" height="600" alt="The browser version of ClipPlus Manager, with a field for a YouTube link">
+      <div><h2>ClipPlus Manager</h2><p class="small">Paste a link, get the song on your Sansa mp3 player. A small KDE app written in Rust.</p><div class="links"><a class="go" href="https://github.com/Project516/clipplus-manager/releases">Download the app</a><a href="https://github.com/Project516/clipplus-manager">GitHub</a></div></div></div>
+    <div class="row"><img loading="lazy" src="assets/home/sandbox.webp" width="1400" height="771" alt="Two Minecraft versions, 1.1 and 26.2, running side by side in sandbox-launcher">
+      <div><h2>sandbox-launcher</h2><p class="small">A Minecraft launcher that runs each instance in its own Docker container. Supports Fabric, Forge and NeoForge on Linux.</p><div class="links"><a class="go" href="https://github.com/Project516/sandbox-launcher/releases">Download the launcher</a><a href="https://github.com/Project516/sandbox-launcher">GitHub</a></div></div></div>
+    <div class="row"><img loading="lazy" src="assets/home/warp.webp" width="1280" height="800" alt="The qBittorrent-WARP web interface downloading a Debian image">
+      <div><h2>qBittorrent-WARP</h2><p class="small">qBittorrent with a built-in Cloudflare WARP tunnel and a kill switch.</p><div class="links"><a class="go" href="https://github.com/Project516/qbittorrent-warp/releases">Download the AppImage</a><a href="https://github.com/Project516/qbittorrent-warp">GitHub</a></div></div></div>
+  </section>
+
+  <section class="room micro">
+    <div class="in">
+      <div><h2>Microwave-Man</h2><p class="lead">A platformer where you play as a microwave.</p>
+      <p class="small">My Game Off 2025 jam entry, built in Godot and now on Flathub.</p>
+      <div class="links"><a class="go" href="https://flathub.org/en/apps/dev.project516.titledgames.microwave-man">Get it on Flathub</a><a href="https://github.com/TitledGames/Microwave-Man">GitHub</a></div></div>
+      <img loading="lazy" class="shot" src="assets/home/mm-title.webp" width="1000" height="638" alt="The Microwave-Man title screen, drawn as a microwave on a counter">
+    </div>
+    <button class="hero-sprite" id="mm" aria-label="Make Microwave-Man jump"><img src="assets/home/mm-PlayerFrame1.png" alt=""></button>
+    <img class="coin" src="assets/home/mm-coin.png" alt="" style="left:32%"><img class="coin" src="assets/home/mm-coin.png" alt="" style="left:55%"><img class="coin" src="assets/home/mm-coin.png" alt="" style="left:78%">
+    <div class="ground"><canvas id="ground" height="96" aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="room rest" id="rest">
+    <h2>Smaller tools, packages and guides</h2>
+    <ul>
+      <li><a href="projects/javaman-win.html">javaman-win</a><p>SDKMAN for Windows, without WSL or Git Bash.</p></li>
+      <li><a href="projects/spectrum-mcp.html">spectrum-mcp</a><p>An MCP server for the Spectrum app databases.</p></li>
+      <li><a href="projects/t3code-no-telemetry.html">t3code-no-telemetry</a><p>Turns off T3 Code telemetry with its own configuration.</p></li>
+      <li><a href="projects/review-bot.html">review-bot</a><p>A GitHub App that reviews pull requests with OpenRouter models.</p></li>
+      <li><a href="projects/ffmpeg-dnf.html">ffmpeg-dnf</a><p>Fedora RPMs built from FFmpeg master every day.</p></li>
+      <li><a href="projects/dart-packages.html">dart-packages</a><p>Seven small Dart and Flutter packages.</p></li>
+      <li><a href="projects/raspberry-pi-guide.html">Raspberry Pi Guide</a><p>Guides for setting up services on a Raspberry Pi.</p></li>
+    </ul>
+    <div class="links"><a class="go" href="projects.html">Browse all projects</a></div>
+  </section>
+
+</main>
+<section class="end" id="about">
+  <div class="view" id="path"><img loading="lazy" src="assets/home/taiga.webp" width="854" height="480" alt="A path through a Minecraft taiga in retroview"><canvas class="px" aria-hidden="true"></canvas></div>
+  <div class="cut"><h2>I make these in my spare time</h2>
+    <p class="lead">I'm a hobbyist developer who loves open source. I also contribute to projects I find useful.</p>
+    <div class="links"><a class="go" href="https://github.com/Project516">Find me on GitHub</a><a href="https://huggingface.co/project516">Hugging Face</a><a href="https://forge.project516.dev/project516">Forgejo</a><a href="https://www.youtube.com/@projectfiveonesix">YouTube</a><a href="blog.html">Blog</a></div>
+    <footer>&copy; <span id="year">2026</span> project516</footer></div>
+</section>
+<script src="home.js"></script>
 </body>
 </html>
