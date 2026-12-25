@@ -275,7 +275,11 @@ async function loadProjects() {
             [...document.querySelectorAll('.featured-card[data-repo]')]
                 .map(card => card.dataset.repo.toLowerCase())
         );
-        repos = repos.filter(repo => !pinned.has(repo.full_name.toLowerCase()));
+        const hidden = new Set(['project516/spectrumstrategy-flutter-archive']);
+        repos = repos.filter(repo => {
+            const name = repo.full_name.toLowerCase();
+            return !pinned.has(name) && !hidden.has(name);
+        });
 
         grid.innerHTML = '';
 
