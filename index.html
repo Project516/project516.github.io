@@ -120,23 +120,23 @@
   </section>
 
   <section class="room frc">
-    <div class="fig" id="f-frc"><img loading="lazy" src="assets/home/frcsim.webp" width="1500" height="804" alt="frc-dev-wasm with robot code, a finished build, the simulator field and Glass in one browser tab"></div>
-    <div class="split"><h2>Robot code in a browser tab</h2>
-    <div><p>frc-dev-wasm is a full FRC development environment. Edit a WPILib project in VS Code, compile it and simulate the robot, without installing anything. It is in alpha.</p>
-    <div class="links"><a class="go" href="https://frcdev.project516.dev/">Open the editor</a><a href="https://github.com/Project516/frc-dev-wasm">GitHub</a></div></div></div>
+    <div><h2>Robot code in a browser tab</h2>
+    <p>frc-dev-wasm is a full FRC development environment. Edit a WPILib project in VS Code, build it, drive the robot in simulation and push with git, without installing anything. It is in alpha.</p>
+    <div class="links"><a class="go" href="https://about.frcdev.project516.dev/">See what it does</a><a href="https://frcdev.project516.dev/">Open the editor</a><a href="https://github.com/Project516/frc-dev-wasm">GitHub</a></div></div>
+    <div class="fig" id="f-frc"><img loading="lazy" src="assets/home/frcsim.webp" width="1680" height="1100" alt="frc-dev-wasm with robot code, a git log in the terminal and a simulated robot on the 2026 field"><video src="assets/home/frcfield.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   </section>
 
   <section class="room web">
     <h2>Desktop tools that run in a browser tab</h2>
     <div class="big">
-      <div class="fig" id="f-ff"><img loading="lazy" src="assets/home/ffdocs.webp" width="1200" height="750" alt="The ffmpeg.wasm site, with a converter that runs in the page"></div>
-      <div><h3>ffmpeg.wasm</h3><p>FFmpeg for the browser and Node.js. My fork, updated to FFmpeg 9.</p>
+      <div class="fig" id="f-ff"><img loading="lazy" src="assets/home/ffdocs.webp" width="1200" height="750" alt="The ffmpeg.wasm site. Converting one clip took 32.7 seconds with the original, 12.2 with this fork and 1.6 with browser codecs"></div>
+      <div><h3>ffmpeg.wasm</h3><p>FFmpeg for the browser and Node.js. My fork runs FFmpeg 9 and converts the clip in this benchmark 2.7 times as fast as the original.</p>
       <div class="links"><a class="go" href="https://project516.dev/ffmpeg.wasm/">Try the playground</a><a href="https://www.npmjs.com/package/@project516/ffmpeg-wasm">npm</a><a href="https://github.com/Project516/ffmpeg.wasm">GitHub</a></div></div>
     </div>
     <div class="two">
       <div><img loading="lazy" class="prow" src="assets/home/shiptitle.png" width="537" height="181" alt="Ship of Harkinian"><h3>Shipwright</h3><p>The Ocarina of Time PC port, built for WebAssembly. Bring your own ROM.</p>
       <div class="links"><a class="go" href="https://soh.project516.dev/">Play in browser</a><a href="https://github.com/Project516/Shipwright">GitHub</a></div></div>
-      <div class="duo"><div class="fig" id="f-yt"><img loading="lazy" src="assets/home/ytdlp.webp" width="560" height="560" alt="The yt-dlp-wasm demo after downloading a Blender trailer"></div>
+      <div class="duo"><div class="fig" id="f-yt"><img loading="lazy" src="assets/home/ytdlp.webp" width="1090" height="1620" alt="The yt-dlp-wasm demo after downloading a Blender trailer"></div>
       <div><h3>yt-dlp-wasm</h3><p>yt-dlp running locally in your browser. No yt-dlp server needed, just a small CORS proxy.</p>
       <div class="links"><a class="go" href="https://yt-dlp-wasm.project516.dev">Open the demo</a><a href="https://github.com/Project516/yt-dlp-wasm">GitHub</a></div></div></div>
     </div>
@@ -147,16 +147,6 @@
     <pre id="apt">sudo apt-get install ev3dev-trixie</pre>
     <div class="split"><p>I rebuilt the ev3dev kernel, drivers and tools for Debian trixie and put them in an apt repository. It is an unofficial build.</p>
     <div class="links"><a class="go" href="https://project516.dev/ev3dev-apt/">Set up an EV3</a><a href="https://github.com/Project516/ev3dev-apt">GitHub</a></div></div>
-  </section>
-
-  <section class="room spec">
-    <h2>Software for Spectrum 3847</h2><p class="lead">Two apps and the robot code for an FRC team's 2026 season.</p>
-    <div class="map" tabindex="0" role="group" aria-label="Field map"><div class="fig" id="f-field"><img loading="lazy" src="assets/home/field.webp" width="1500" height="727" alt="Top view of the 2026 REBUILT field, from the strategy app"><svg viewBox="0 0 1500 727" aria-hidden="true"><path id="route" d="M250 300C190 200 260 85 455 85S700 90 740 200S760 460 745 560S620 650 455 645S215 600 225 470S260 390 330 370"/><g id="bot"><rect x="-32" y="-28" width="64" height="56"/><path d="M4-12 20 0 4 12"/></g></svg></div></div>
-    <div class="apps">
-      <div><h3>Spectrum Strategy</h3><p>Strategy board, scouting and prematch in one app, used through a competition.</p><div class="links"><a class="go" href="https://github.com/Spectrum3847/spectrum-strategy/releases">Download Strategy</a><a href="https://github.com/Spectrum3847/spectrum-strategy">GitHub</a></div></div>
-      <div><h3>Spectrum Pit</h3><p>Inventory, packing, borrowed tools and pit staffing. Works offline and syncs later.</p><div class="links"><a href="https://github.com/Spectrum3847/spectrum-pit/releases">Download Pit</a><a href="https://github.com/Spectrum3847/spectrum-pit">GitHub</a></div></div>
-      <div><h3>2026 robot code</h3><p>Runs all five robots from one codebase, on WPILib.</p><div class="links"><a href="https://spectrum3847.github.io/2026-Spectrum/">Read the code</a><a href="https://github.com/Spectrum3847/2026-Spectrum">GitHub</a></div></div>
-    </div>
   </section>
 
   <section class="room fuel">
@@ -196,6 +186,7 @@
     <ul>
       <li><a href="projects/javaman-win.html">javaman-win</a><p>SDKMAN for Windows, without WSL or Git Bash.</p></li>
       <li><a href="projects/spectrum-mcp.html">spectrum-mcp</a><p>An MCP server for the Spectrum app databases.</p></li>
+      <li><a href="projects/spectrum-2026-robot-code.html">2026 Spectrum robot code</a><p>Runs all five of FRC team 3847's robots from one codebase.</p></li>
       <li><a href="projects/t3code-no-telemetry.html">t3code-no-telemetry</a><p>Turns off T3 Code telemetry with its own configuration.</p></li>
       <li><a href="projects/review-bot.html">review-bot</a><p>A GitHub App that reviews pull requests with OpenRouter models.</p></li>
       <li><a href="projects/ffmpeg-dnf.html">ffmpeg-dnf</a><p>Fedora RPMs built from FFmpeg master every day.</p></li>

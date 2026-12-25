@@ -115,20 +115,32 @@ once(
         }).onfinish = () => b.remove();
     },
 );
-const terminalBg = '#1e1e1e';
-replay('#f-frc', 1500, 804, [
-    { r: [350, 501, 280, 17, terminalBg], at: 300, ms: 1100, n: 47 },
-    { r: [308, 518, 165, 16, terminalBg], at: 1500 },
-    { r: [308, 547, 185, 16, terminalBg], at: 1900 },
-    { r: [308, 563, 70, 16, terminalBg], at: 2500 },
-    { r: [308, 592, 150, 16, terminalBg], at: 2850 },
-    { r: [308, 608, 60, 18, terminalBg], at: 2950 },
+const terminalBg = '#171717';
+replay('#f-frc', 1680, 1100, [
+    { r: [184, 902, 204, 27, terminalBg], at: 300, ms: 700, n: 17 },
+    { r: [100, 930, 950, 28, terminalBg], at: 1200 },
+    { r: [100, 959, 730, 28, terminalBg], at: 1260 },
+    { r: [100, 988, 100, 30, terminalBg], at: 1320 },
 ]);
-const pageBg = '#f5f9f3';
-replay('#f-yt', 560, 560, [
-    ...[140, 168, 196, 224].map((y, n) => ({ r: [47, y - 11, 140, 22, pageBg], at: 300 + n * 550, ms: 200 })),
-    { r: [44, 248, 458, 94, pageBg], at: 2650, ms: 350 },
+const inputBg = '#ecf2eb',
+    pageBg = '#f8fbf6';
+replay('#f-yt', 545, 810, [
+    { r: [27, 210, 358, 28, inputBg], at: 300, ms: 500 },
+    { r: [14, 474, 500, 72, pageBg], at: 1300 },
+    { r: [14, 566, 517, 227, pageBg], at: 2700, ms: 350 },
 ]);
+
+// The simulated robot keeps driving. If autoplay is refused, the still picture stays.
+{
+    const v = $('#f-frc video');
+    v.onplaying = () => (v.style.opacity = 1);
+    if (!still)
+        loop(
+            $('#f-frc'),
+            () => v.play().catch(() => {}),
+            () => v.pause(),
+        );
+}
 
 // Pixel resolve: big blocks sharpen into the retroview picture.
 const resolve = (view, px, py, after) => {
@@ -300,33 +312,13 @@ if (!still) {
         );
 }
 
-// ffmpeg.wasm: the sample clip goes from blocky to clean as the convert button fills.
-{
-    const fig = $('#f-ff'),
-        img = fig.querySelector('img');
-    let cv;
-    once(
-        fig,
-        () => {
-            cv = document.createElement('canvas');
-            cv.width = 30;
-            cv.height = 17;
-            cv.style.cssText = `left:${654 / 12}%;top:${138 / 7.5}%;width:${450 / 12}%;height:${253 / 7.5}%;image-rendering:pixelated`;
-            fig.append(cv);
-            img.decode().then(() => cv.getContext('2d').drawImage(img, 654, 138, 450, 253, 0, 0, 30, 17));
-        },
-        () => {
-            if (paused) return cv.remove();
-            cv.animate([{ clipPath: 'inset(0)' }, { clipPath: 'inset(0 0 0 100%)' }], {
-                delay: 400,
-                duration: 2400,
-                easing: 'linear',
-                fill: 'both',
-            }).onfinish = () => cv.remove();
-        },
-    );
-    replay('#f-ff', 1200, 750, [{ r: [654, 404, 143, 34, 'rgb(255 255 255/.45)'], at: 400, ms: 2400 }]);
-}
+// ffmpeg.wasm: the benchmark race, five times faster than it really ran.
+replay(
+    '#f-ff',
+    1200,
+    750,
+    [32.7, 12.2, 1.6].map((sec, n) => ({ r: [332, 279 + n * 120.3, 808.5, 117.5, '#ebe8fe'], at: 400, ms: sec * 200 })),
+);
 once(
     $('.prow'),
     () => {},
@@ -378,40 +370,6 @@ once(
                 },
             );
         },
-    );
-}
-
-// Spectrum: a robot drives the route drawn on the strategy board.
-{
-    const path = $('#route'),
-        bot = $('#bot'),
-        len = path.getTotalLength(),
-        map = $('.spec .map');
-    let follow = true;
-    ['pointerdown', 'wheel', 'keydown'].forEach((t) =>
-        map.addEventListener(t, () => (follow = false), { passive: true }),
-    );
-    const at = (p) => {
-        const d = p * len,
-            a = path.getPointAtLength(Math.max(0, d - 3)),
-            b = path.getPointAtLength(Math.min(len, d + 3));
-        path.style.strokeDasharray = `${d} ${len + 20}`;
-        const c = path.getPointAtLength(d);
-        if (follow) map.scrollLeft = (c.x / 1500) * map.scrollWidth - map.clientWidth / 2;
-        bot.style.transform = `translate(${c.x}px,${c.y}px) rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
-    };
-    once(
-        $('#f-field'),
-        () => at(0),
-        () =>
-            tween(
-                4600,
-                (p) => at(p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2),
-                () => {
-                    path.style.strokeDasharray = '';
-                    follow = false;
-                },
-            ),
     );
 }
 
