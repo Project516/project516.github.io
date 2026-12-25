@@ -86,35 +86,6 @@ const replay = (id, W, H, parts) => {
             }),
     );
 };
-const editorBg = '#191612',
-    panelBg = '#1a1713';
-replay('#f-java', 960, 528, [
-    { r: [69, 223, 164, 17, editorBg], at: 200, ms: 330, n: 25 },
-    { r: [69, 241, 284, 16, editorBg], at: 530, ms: 560, n: 44 },
-    { r: [69, 258, 296, 16, editorBg], at: 1090, ms: 580, n: 45 },
-    { r: [69, 275, 40, 16, editorBg], at: 1690, ms: 60, n: 2 },
-    { r: [69, 292, 14, 16, editorBg], at: 1770 },
-    { r: [545, 181, 210, 60, panelBg], at: 4000 },
-    { r: [551, 250, 211, 7, '#211e1a'], at: 2150, ms: 1760 },
-    { r: [868, 289, 48, 15, panelBg], at: 3830 },
-    { r: [868, 311, 48, 15, panelBg], at: 3910 },
-    { r: [882, 405, 42, 18, '#211e1a'], at: 4050 },
-    { r: [543, 440, 110, 20, editorBg], at: 4000 },
-]);
-once(
-    $('#f-java'),
-    () => {},
-    () => {
-        if (paused) return;
-        const b = document.createElement('i');
-        b.style.cssText = `left:${472 / 9.6}%;top:${179 / 5.28}%;width:${43 / 9.6}%;height:${28 / 5.28}%;border-radius:.4rem;background:#ffd9a8;opacity:0`;
-        $('#f-java').append(b);
-        b.animate([{ opacity: 0 }, { opacity: 0.75 }, { opacity: 0 }], {
-            delay: 1950,
-            duration: 260,
-        }).onfinish = () => b.remove();
-    },
-);
 const terminalBg = '#171717';
 replay('#f-frc', 1680, 1100, [
     { r: [184, 902, 204, 27, terminalBg], at: 300, ms: 700, n: 17 },
@@ -130,16 +101,84 @@ replay('#f-yt', 545, 810, [
     { r: [14, 566, 517, 227, pageBg], at: 2700, ms: 350 },
 ]);
 
-// The simulated robot keeps driving. If autoplay is refused, the still picture stays.
-{
-    const v = $('#f-frc video');
-    v.onplaying = () => (v.style.opacity = 1);
-    if (!still)
-        loop(
-            $('#f-frc'),
-            () => v.play().catch(() => {}),
-            () => v.pause(),
-        );
+// Calls step with the seconds played so far, on each screen refresh.
+const play = (el, step) => {
+    let raf,
+        last,
+        t = 0;
+    const f = (now) => {
+        t += Math.min(0.05, (now - last) / 1000);
+        last = now;
+        step(t);
+        raf = requestAnimationFrame(f);
+    };
+    loop(
+        el,
+        () => {
+            last = performance.now();
+            raf = requestAnimationFrame(f);
+        },
+        () => cancelAnimationFrame(raf),
+    );
+};
+
+// The simulated robot drives the circle that drive.drive(2.0, 1.2) makes: 1.2 radians a second.
+if (!still) {
+    const robot = $('#f-frc g');
+    play($('#f-frc'), (t) => robot.setAttribute('transform', `translate(1282 356.5) rotate(${56.7 - (t * 1.2 * 180) / Math.PI})`));
+}
+
+// The same drawing as java-web's demo program, Drawing.java, as canvas strokes. It turns by itself, or by dragging.
+if (!still) {
+    const fig = $('#f-java'),
+        cv = document.createElement('canvas'),
+        g = cv.getContext('2d'),
+        chunk = 20,
+        path = [];
+    for (let t = 0; t < 100; t += 0.03) {
+        const swing = Math.exp(-0.016 * t);
+        path.push([swing * Math.sin(3 * t), swing * Math.sin(2.004 * t + 0.9), swing - 0.5]);
+    }
+    let turned = 0,
+        before = 0,
+        dragX = null;
+    const draw = () => {
+        const size = Math.round(fig.clientWidth * Math.min(devicePixelRatio, 2)),
+            mid = size / 2,
+            reach = mid * 0.87,
+            cos = Math.cos(turned),
+            sin = Math.sin(turned);
+        if (cv.width !== size) cv.width = cv.height = size;
+        g.clearRect(0, 0, size, size);
+        g.strokeStyle = '#1d1b45';
+        g.lineWidth = Math.max(1, size / 800);
+        for (let i = 0; i < path.length - 1; i += chunk) {
+            const [wide, , deep] = path[i];
+            g.globalAlpha = 0.65 + 0.3 * (deep * cos - wide * sin);
+            g.beginPath();
+            for (const [x, y, z] of path.slice(i, i + chunk + 1)) g.lineTo(mid + reach * (x * cos + z * sin), mid + reach * y);
+            g.stroke();
+        }
+    };
+    cv.setAttribute('aria-hidden', 'true');
+    draw();
+    fig.append(cv);
+    play(fig, (t) => {
+        if (dragX === null) turned += (t - before) * 0.35;
+        before = t;
+        draw();
+    });
+    cv.onpointerdown = (e) => {
+        dragX = e.clientX;
+        cv.setPointerCapture(e.pointerId);
+    };
+    cv.onpointermove = (e) => {
+        if (dragX === null) return;
+        turned += (e.clientX - dragX) * 0.008;
+        dragX = e.clientX;
+        if (paused) draw();
+    };
+    cv.onpointerup = cv.onpointercancel = () => (dragX = null);
 }
 
 // Pixel resolve: big blocks sharpen into the retroview picture.
