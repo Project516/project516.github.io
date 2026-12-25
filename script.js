@@ -211,9 +211,6 @@ async function loadProjects() {
     const reposContainer = document.getElementById('github-repos');
     if (!reposContainer) return;
 
-    // Clear the static fallback list
-    reposContainer.innerHTML = '';
-
     const grid = document.createElement('div');
     grid.className = 'projects-grid';
     grid.setAttribute('role', 'status');
