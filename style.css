@@ -219,6 +219,9 @@ main {
     background: var(--fg);
     transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.project-link.primary-link:focus-visible {
+    outline-color: var(--fg);
+}
 .project-link.primary-link:hover {
     translate: 0 -2px;
 }
@@ -490,6 +493,14 @@ footer {
     .featured-card:nth-child(-n + 2) {
         grid-column: 1 / -1;
         min-height: 12rem;
+    }
+}
+@media (max-width: 400px) {
+    .social-list a {
+        grid-template-columns: 1.75rem 1fr;
+    }
+    .social-handle {
+        grid-column: 2;
     }
 }
 @media (prefers-reduced-motion: reduce) {
