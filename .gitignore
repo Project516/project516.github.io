@@ -5,3 +5,4 @@
 !.nojekyll
 *.md
 !README.md
+!THIRD_PARTY_LICENSES.md
