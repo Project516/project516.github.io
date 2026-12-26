@@ -8,7 +8,7 @@
     <!-- Main pages -->
     <url>
         <loc>https://project516.dev/</loc>
-        <lastmod>2026-09-25</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -20,7 +20,7 @@
     </url>
     <url>
         <loc>https://project516.dev/projects.html</loc>
-        <lastmod>2026-12-09</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -53,6 +53,48 @@
     <url>
         <loc>https://project516.dev/projects/review-bot.html</loc>
         <lastmod>2026-10-07</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/java-web.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/frc-dev-wasm.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/ev3dev-apt.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/clipplus-manager.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/javaman-win.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/spectrum-mcp.html</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://project516.dev/projects/t3code-no-telemetry.html</loc>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -142,7 +184,7 @@
     </url>
     <url>
         <loc>https://project516.dev/projects/ffmpeg-dnf.html</loc>
-        <lastmod>2026-10-07</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
