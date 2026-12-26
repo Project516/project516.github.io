@@ -10,6 +10,9 @@
     --night: #22303a;
     --pad: clamp(1.25rem, 5vw, 5rem);
 }
+@view-transition {
+    navigation: auto;
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -173,6 +176,7 @@ p {
     transform-origin: 100% 50%;
 }
 .open nav {
+    view-transition-name: nav;
     position: absolute;
     z-index: 2;
     top: 0;
@@ -639,6 +643,9 @@ p {
     }
 }
 @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
     * {
         transition: none !important;
         scroll-behavior: auto !important;

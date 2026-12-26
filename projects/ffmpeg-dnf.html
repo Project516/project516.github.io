@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1320">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
+    <meta name="theme-color" content="#d5e3fb">
 
     <title>ffmpeg-dnf | Fedora packages built from FFmpeg master by project516</title>
     <meta name="description" content="A Fedora repository that builds RPMs from the latest FFmpeg master every day, for when the packaged release is too old.">
@@ -73,50 +72,39 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Fira+Code:wght@400;500&family=Karla:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&family=Funnel+Sans:wght@400;600&display=swap">
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
+<body class="project c-game">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <nav aria-label="Main navigation">
-        <div class="sidenav">
-            <div class="sidenav-links" id="sidenav-links">
-                <a href="/index.html" class="sidenav-brand">Home</a>
-                <a href="/projects.html">Projects</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/about.html">About</a>
-            </div>
-            <button type="button" class="sidenav-toggle" aria-controls="sidenav-links" aria-expanded="true" aria-label="Collapse sidebar">
-                <svg class="sidenav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-                <span class="sidenav-toggle-text">Collapse</span>
-            </button>
-        </div>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/projects.html" aria-current="true">Projects</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="https://github.com/Project516">GitHub</a>
     </nav>
 
     <main id="main-content">
-        <div class="main">
-            <nav class="blog-breadcrumb" aria-label="Breadcrumb">
-                <a href="/projects.html">&larr; Projects</a>
-            </nav>
-
+        <header class="head">
+            <a class="back" href="/projects.html">All projects</a>
             <h1>ffmpeg-dnf</h1>
             <p class="project-byline">Fedora RPMs built from FFmpeg master every day.</p>
-
             <div class="project-page-meta">
                 <span class="project-tag">RPM</span>
                 <span class="project-tag">Fedora</span>
                 <span class="project-tag">DNF</span>
                 <span class="project-tag">MIT</span>
             </div>
-
-            <p>
-                Add the repo file to /etc/yum.repos.d, run dnf makecache, and dnf install ffmpeg picks up the daily build.
-            </p>
-
             <div class="project-links">
                 <a href="https://github.com/Project516/ffmpeg-dnf" class="project-link primary-link" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
+        </header>
+        <div class="main">
+            <p>
+                Add the repo file to /etc/yum.repos.d, run dnf makecache, and dnf install ffmpeg picks up the daily build.
+            </p>
         </div>
     </main>
 

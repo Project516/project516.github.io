@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1320">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
+    <meta name="theme-color" content="#d5e3fb">
 
     <title>project516's iOS Sideloading Overview | project516 Blog</title>
     <meta name="description" content="project516's overview of iOS sideloading">
@@ -49,30 +48,27 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Fira+Code:wght@400;500&family=Karla:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&family=Funnel+Sans:wght@400;600&display=swap">
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
+<body class="post c-java">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <nav aria-label="Main navigation">
-        <div class="sidenav">
-            <div class="sidenav-links" id="sidenav-links">
-                <a href="/index.html" class="sidenav-brand">Home</a>
-                <a href="/projects.html">Projects</a>
-                <a href="/blog.html">Blog</a>
-                <a href="/about.html">About</a>
-            </div>
-            <button type="button" class="sidenav-toggle" aria-controls="sidenav-links" aria-expanded="true" aria-label="Collapse sidebar">
-                <svg class="sidenav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-                <span class="sidenav-toggle-text">Collapse</span>
-            </button>
-        </div>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/blog.html" aria-current="true">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="https://github.com/Project516">GitHub</a>
     </nav>
 
     <main id="main-content">
-        <div class="main">
+        <header class="head">
+            <a class="back" href="/blog.html">All posts</a>
             <h1>project516's iOS Sideloading Overview</h1>
+            <p class="post-meta">Posted on <time datetime="2026-09-17">September 17, 2026</time> by project516</p>
+        </header>
+        <div class="main">
             <p>Welcome to the world of iOS sideloading! This will be mainly an overview article. I will be linking to documentation pages, if you want to read more!</p>
             <p><b>Note:</b> I will only be covering <em>iOS</em> sideloading. This applies to iPadOS as well, but not to Android devices. If you use an Android device (any phone running on Android or Android - based), it is much easier to sideload apps (for now. See <a href="https://keepandroidopen.org">Keep Android Open</a> for more info).</p>
             <p>So, to begin, I will explain what <em>sideloading</em> is. <b>Sideloading</b> is the practice of installing software or apps on a device from sources outside the official app store. Easy, right? Except big companies, like Apple and Google, don't want you to do that. Why? They say it's to <a href="https://www.apple.com/in/privacy/docs/Building_a_Trusted_Ecosystem_for_Millions_of_Apps_A_Threat_Analysis_of_Sideloading.pdf"><em>keep users safe</em></a> by preventing malware, but it's really to <a href="https://www.justice.gov/archives/opa/pr/justice-department-sues-apple-monopolizing-smartphone-markets">increase their revenue</a>.</p>
