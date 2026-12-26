@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1320">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
+    <meta name="theme-color" content="#d5e3fb">
     
     <title>Switching from AltStore to SideStore | project516 Blog</title>
     <meta name="description" content="Why I switched from AltStore to SideStore.">
@@ -31,37 +30,34 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Fira+Code:wght@400;500&family=Karla:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&family=Funnel+Sans:wght@400;600&display=swap">
     
     <link rel="stylesheet" href="../style.css">
 </head>
 
-<body>
+<body class="post c-java">
 
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <nav aria-label="Main navigation">
-    <div class="sidenav">
-        <div class="sidenav-links" id="sidenav-links">
-            <a href="/index.html" class="sidenav-brand">Home</a>
-            <a href="/projects.html">Projects</a>
-            <a href="/blog.html">Blog</a>
-            <a href="/about.html">About</a>
-        </div>
-        <button type="button" class="sidenav-toggle" aria-controls="sidenav-links" aria-expanded="true" aria-label="Collapse sidebar">
-            <svg class="sidenav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-            <span class="sidenav-toggle-text">Collapse</span>
-        </button>
-      </div>
+    <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/projects.html">Projects</a>
+        <a href="/blog.html" aria-current="true">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="https://github.com/Project516">GitHub</a>
     </nav>
     <main id="main-content">
-    <div class="main">
-      <h1>Switching from AltStore to SideStore</h1>
-      <p>Recently, AltStore users would have gotten an error code -22410 when trying to refresh apps using AltServer on Windows. After waiting days for altserver 1.7.3 to release, I tried to refresh my apps, but I kept getting that error. So... I switched to SideStore. SideStore is a fork of AltStore, by the community, due to AltStore's lack of development. The most notable feature is being able to refresh apps without a computer, using LocalDevVPN, but another feature I really like is the official support for linux. I would strongly recommend SideStore over AltStore!</p>
-      <p>FYI do not update to iOS 26.4, it currently breaks SideStore.</p>
-      <br>
-      <p>Learn more about SideStore <a href="https://sidestore.io">here!</a></p>
-    </div>
-  </main>
+        <header class="head">
+            <a class="back" href="/blog.html">All posts</a>
+            <h1>Switching from AltStore to SideStore</h1>
+            <p class="post-meta">Posted on <time datetime="2026-02-21">February 21, 2026</time> by project516</p>
+        </header>
+        <div class="main">
+            <p>Recently, AltStore users would have gotten an error code -22410 when trying to refresh apps using AltServer on Windows. After waiting days for altserver 1.7.3 to release, I tried to refresh my apps, but I kept getting that error. So... I switched to SideStore. SideStore is a fork of AltStore, by the community, due to AltStore's lack of development. The most notable feature is being able to refresh apps without a computer, using LocalDevVPN, but another feature I really like is the official support for linux. I would strongly recommend SideStore over AltStore!</p>
+            <p>FYI do not update to iOS 26.4, it currently breaks SideStore.</p>
+            <br>
+            <p>Learn more about SideStore <a href="https://sidestore.io">here!</a></p>
+        </div>
+    </main>
   
   <footer>
         <p>&copy; <span id="year">2026</span> project516</p>

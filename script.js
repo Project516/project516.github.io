@@ -25,202 +25,62 @@ document.addEventListener('DOMContentLoaded', function () {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('.sidenav a');
-
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        const isBlogPost = currentPath.includes('/blogs/') && (href === 'blog.html' || href === '/blog.html');
-        const isExactMatch = currentPath.endsWith(href) || (currentPath === '/' && href === 'index.html');
-        if (isExactMatch || isBlogPost) {
-            link.classList.add('active');
-            link.setAttribute('aria-current', 'page');
-        }
-    });
-
-    const sidebarToggle = document.querySelector('.sidenav-toggle');
-
-    if (sidebarToggle) {
-        const SIDEBAR_KEY = 'p516_sidebar_collapsed';
-        let collapsed = false;
-
-        try {
-            collapsed = localStorage.getItem(SIDEBAR_KEY) === '1';
-        } catch (_) {
-            // localStorage unavailable; leave the sidebar expanded
-        }
-
-        const applySidebarState = function () {
-            document.body.classList.toggle('sidebar-collapsed', collapsed);
-            sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
-            sidebarToggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
-        };
-
-        applySidebarState();
-
-        sidebarToggle.addEventListener('click', function () {
-            collapsed = !collapsed;
-            applySidebarState();
-
-            try {
-                localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0');
-            } catch (_) {
-                // localStorage write failed; preference is not remembered
-            }
-        });
-    }
-
-    if (window.location.pathname.endsWith('projects.html')) {
+    if (window.location.pathname.match(/\/projects(\.html)?$/)) {
         loadProjects();
+
+        // Name only the clicked tile, so it grows into the project page's header
+        const tiles = document.querySelectorAll('.featured-card');
+        tiles.forEach(tile => tile.addEventListener('click', () => {
+            tiles.forEach(other => { other.style.viewTransitionName = other === tile ? 'room' : ''; });
+        }));
     }
 
-    // Breadcrumb and date on individual blog post pages
-    if (window.location.pathname.includes('/blogs/')) {
-        const mainDiv = document.querySelector('.main');
-        if (mainDiv) {
-            const breadcrumb = document.createElement('nav');
-            breadcrumb.setAttribute('aria-label', 'Breadcrumb');
-            breadcrumb.className = 'blog-breadcrumb';
-            const backLink = document.createElement('a');
-            backLink.href = '/blog.html';
-            backLink.textContent = '← Blog';
-            breadcrumb.appendChild(backLink);
-            mainDiv.prepend(breadcrumb);
-
-            // Inject date below h1, parsed from filename (MMDDYYYY.html)
-            const match = window.location.pathname.match(/\/(\d{2})(\d{2})(\d{4})\.html$/);
-            if (match) {
-                const [, mm, dd, yyyy] = match;
-                const date = new Date(parseInt(yyyy, 10), parseInt(mm, 10) - 1, parseInt(dd, 10));
-                const formatted = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-                const h1 = mainDiv.querySelector('h1');
-                if (h1) {
-                    const meta = document.createElement('p');
-                    meta.className = 'post-meta';
-                    meta.appendChild(document.createTextNode('Posted on '));
-                    const timeEl = document.createElement('time');
-                    timeEl.setAttribute('datetime', `${yyyy}-${mm}-${dd}`);
-                    timeEl.textContent = formatted;
-                    meta.appendChild(timeEl);
-                    meta.appendChild(document.createTextNode(' by project516'));
-                    h1.after(meta);
-                }
-
-                // Prev/next navigation
-                const currentSlug = mm + dd + yyyy;
-                const idx = BLOG_POSTS.findIndex(p => p.slug === currentSlug);
-                if (idx !== -1) {
-                    const newer = idx > 0 ? BLOG_POSTS[idx - 1] : null;
-                    const older = idx < BLOG_POSTS.length - 1 ? BLOG_POSTS[idx + 1] : null;
-                    if (newer || older) {
-                        const postnav = document.createElement('nav');
-                        postnav.className = 'post-nav';
-                        postnav.setAttribute('aria-label', 'Post navigation');
-                        if (older) {
-                            const a = document.createElement('a');
-                            a.href = '/blogs/' + older.slug + '.html';
-                            a.className = 'post-nav-older';
-                            a.textContent = '← ' + older.title;
-                            postnav.appendChild(a);
-                        } else {
-                            postnav.appendChild(document.createElement('span'));
-                        }
-                        if (newer) {
-                            const a = document.createElement('a');
-                            a.href = '/blogs/' + newer.slug + '.html';
-                            a.className = 'post-nav-newer';
-                            a.textContent = newer.title + ' →';
-                            postnav.appendChild(a);
-                        }
-                        mainDiv.appendChild(postnav);
-                    }
-                }
-            }
-        }
+    // Older and newer links on blog posts
+    const slug = window.location.pathname.match(/\/blogs\/(\d{8})(?:\.html)?$/)?.[1];
+    const idx = BLOG_POSTS.findIndex(post => post.slug === slug);
+    if (idx !== -1) {
+        const postNav = document.createElement('nav');
+        postNav.className = 'post-nav';
+        postNav.setAttribute('aria-label', 'Posts');
+        [['older', 'Older post', BLOG_POSTS[idx + 1]], ['newer', 'Newer post', BLOG_POSTS[idx - 1]]].forEach(([kind, label, post]) => {
+            if (!post) return;
+            const link = document.createElement('a');
+            link.href = '/blogs/' + post.slug + '.html';
+            link.className = 'post-nav-' + kind;
+            const title = document.createElement('b');
+            title.textContent = post.title;
+            link.append(label, title);
+            postNav.appendChild(link);
+        });
+        document.querySelector('main').appendChild(postNav);
     }
 
     // Blog search filter
-    if (window.location.pathname.endsWith('blog.html')) {
-        const searchInput = document.getElementById('blog-search-input');
-        if (searchInput) {
-            // Ensure empty-state element exists
-            let noResultsEl = document.getElementById('blog-no-results');
-            if (!noResultsEl) {
-                noResultsEl = document.createElement('p');
-                noResultsEl.id = 'blog-no-results';
-                noResultsEl.hidden = true;
-                noResultsEl.setAttribute('aria-live', 'polite');
-                noResultsEl.textContent = 'No posts match your search.';
-                searchInput.closest('.blog-search').after(noResultsEl);
-            }
-
-            searchInput.addEventListener('input', function () {
-                const query = this.value.toLowerCase().trim();
-                let anyVisible = false;
-                document.querySelectorAll('article').forEach(article => {
-                    const title = (article.querySelector('h3') || article.querySelector('h2'))?.textContent.toLowerCase() || '';
-                    const excerpt = article.querySelector('.article-excerpt')?.textContent.toLowerCase() || '';
-                    const show = query === '' || title.includes(query) || excerpt.includes(query);
-                    article.hidden = !show;
-                    if (show) anyVisible = true;
-                });
-                document.querySelectorAll('.year-heading').forEach(heading => {
-                    let next = heading.nextElementSibling;
-                    let hasVisible = false;
-                    while (next && !next.classList.contains('year-heading')) {
-                        if (next.tagName === 'ARTICLE' && !next.hidden) {
-                            hasVisible = true;
-                            break;
-                        }
-                        next = next.nextElementSibling;
-                    }
-                    heading.hidden = !hasVisible;
-                });
-                noResultsEl.hidden = anyVisible || query === '';
+    const searchInput = document.getElementById('blog-search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase().trim();
+            document.querySelectorAll('article').forEach(article => {
+                const text = article.querySelector('h3').textContent + ' ' + article.querySelector('.article-excerpt').textContent;
+                article.hidden = !text.toLowerCase().includes(query);
             });
-        }
-    }
-
-    // Scroll reveal: data-animate added here so content is always visible without JS.
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
+            document.querySelectorAll('.year').forEach(year => {
+                year.hidden = !year.querySelector('article:not([hidden])');
+            });
+            document.getElementById('blog-no-results').hidden = !!document.querySelector('article:not([hidden])');
         });
-    }, observerOptions);
-
-    let articleIdx = 0;
-    document.querySelectorAll('section, article').forEach(el => {
-        el.setAttribute('data-animate', '');
-        if (el.tagName === 'ARTICLE') {
-            el.style.transitionDelay = Math.min(articleIdx * 60, 300) + 'ms';
-            articleIdx++;
-        }
-        observer.observe(el);
-    });
+    }
 });
 
 async function loadProjects() {
     const reposContainer = document.getElementById('github-repos');
     if (!reposContainer) return;
 
-    const grid = document.createElement('div');
-    grid.className = 'projects-grid';
-    grid.setAttribute('role', 'status');
-    grid.setAttribute('aria-live', 'polite');
-
-    const loadingMsg = document.createElement('div');
-    loadingMsg.className = 'loading-message';
-    loadingMsg.textContent = 'Loading projects from GitHub...';
-    grid.appendChild(loadingMsg);
-    reposContainer.appendChild(grid);
+    const status = document.createElement('p');
+    status.className = 'repo-status';
+    status.setAttribute('role', 'status');
+    status.textContent = 'Loading projects from GitHub...';
+    reposContainer.appendChild(status);
 
     try {
         const CACHE_KEY = 'p516_repos';
@@ -272,90 +132,53 @@ async function loadProjects() {
             [...document.querySelectorAll('.featured-card[data-repo]')]
                 .map(card => card.dataset.repo.toLowerCase())
         );
-        repos = repos.filter(repo => !pinned.has(repo.full_name.toLowerCase()));
-
-        grid.innerHTML = '';
+        const hidden = new Set(['project516/spectrumstrategy-flutter-archive']);
+        repos = repos.filter(repo => {
+            const name = repo.full_name.toLowerCase();
+            return !pinned.has(name) && !hidden.has(name);
+        });
 
         if (repos.length === 0) {
-            const noResults = document.createElement('div');
-            noResults.className = 'error-message';
-            noResults.textContent = 'No public repositories found.';
-            grid.appendChild(noResults);
+            status.textContent = 'No public repositories found.';
             return;
         }
 
-        const cardObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    cardObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
+        const list = document.createElement('div');
+        list.className = 'repo-list';
         repos.forEach(repo => {
-            const card = document.createElement('a');
-            card.href = repo.html_url;
-            card.target = '_blank';
-            card.rel = 'noopener noreferrer';
-            card.className = 'project-card';
-            card.setAttribute('data-animate', '');
-
-            const innerDiv = document.createElement('div');
+            const item = document.createElement('div');
+            item.className = 'repo';
 
             const h3 = document.createElement('h3');
-            h3.textContent = repo.name;
+            const link = document.createElement('a');
+            link.href = repo.html_url;
+            link.textContent = repo.name;
+            h3.appendChild(link);
 
-            const p = document.createElement('p');
-            p.textContent = repo.description || 'No description available.';
+            const description = document.createElement('p');
+            description.textContent = repo.description || 'No description available.';
 
-            innerDiv.appendChild(h3);
-            innerDiv.appendChild(p);
-
-            const metaDiv = document.createElement('div');
-            metaDiv.className = 'project-meta';
-
-            const langSpan = document.createElement('span');
-            langSpan.textContent = repo.language || 'Code';
-
-            const starsSpan = document.createElement('span');
-            starsSpan.textContent = '★ ' + repo.stargazers_count;
-
-            const dateStr = new Date(repo.updated_at).toLocaleDateString('en-US', {
+            const updated = new Date(repo.updated_at).toLocaleDateString('en-US', {
                 year: 'numeric', month: 'short', day: 'numeric'
             });
-            const dateSpan = document.createElement('span');
-            dateSpan.textContent = 'Updated: ' + dateStr;
+            const meta = document.createElement('p');
+            meta.className = 'repo-meta';
+            meta.textContent = [
+                repo.language,
+                repo.stargazers_count && '★ ' + repo.stargazers_count,
+                'updated ' + updated
+            ].filter(Boolean).join(', ');
 
-            metaDiv.appendChild(langSpan);
-            metaDiv.appendChild(starsSpan);
-            metaDiv.appendChild(dateSpan);
-
-            card.appendChild(innerDiv);
-            card.appendChild(metaDiv);
-            grid.appendChild(card);
-            cardObserver.observe(card);
+            item.append(h3, description, meta);
+            list.appendChild(item);
         });
-
+        status.remove();
+        reposContainer.appendChild(list);
     } catch (error) {
         console.error('Failed to load projects:', error);
-        grid.innerHTML = '';
-
-        const errMsg = document.createElement('div');
-        errMsg.className = 'error-message';
-
-        const errText = document.createTextNode('Failed to load projects from GitHub.');
-        errMsg.appendChild(errText);
-        errMsg.appendChild(document.createElement('br'));
-
-        const errLink = document.createElement('a');
-        errLink.href = 'https://github.com/Project516';
-        errLink.target = '_blank';
-        errLink.rel = 'noopener noreferrer';
-        errLink.textContent = 'View repositories on GitHub';
-        errLink.className = 'error-fallback-link';
-        errMsg.appendChild(errLink);
-
-        grid.appendChild(errMsg);
+        const link = document.createElement('a');
+        link.href = 'https://github.com/Project516';
+        link.textContent = 'See the repositories on GitHub';
+        status.replaceChildren('The list did not load. ', link, '.');
     }
 }
