@@ -22,6 +22,14 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
+# AI assistants fetching a page a user asked for. Rules for the same agent are
+# combined across the file and Allow wins a tie (RFC 9309), so this overrides the
+# Disallow that Cloudflare prepends.
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
+Allow: /
+
 # All other bots
 User-agent: *
 Allow: /
