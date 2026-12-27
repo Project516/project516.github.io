@@ -8,7 +8,7 @@
     <!-- Main pages -->
     <url>
         <loc>https://project516.dev/</loc>
-        <lastmod>2026-12-26</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -20,7 +20,7 @@
     </url>
     <url>
         <loc>https://project516.dev/projects.html</loc>
-        <lastmod>2026-12-26</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -34,7 +34,7 @@
     <!-- Project pages -->
     <url>
         <loc>https://project516.dev/projects/retroview.html</loc>
-        <lastmod>2026-12-26</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -70,31 +70,31 @@
     </url>
     <url>
         <loc>https://project516.dev/projects/ev3dev-apt.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://project516.dev/projects/clipplus-manager.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://project516.dev/projects/javaman-win.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://project516.dev/projects/spectrum-mcp.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://project516.dev/projects/t3code-no-telemetry.html</loc>
-        <lastmod>2026-12-24</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -172,7 +172,7 @@
     </url>
     <url>
         <loc>https://project516.dev/projects/blog-api.html</loc>
-        <lastmod>2026-10-07</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -198,31 +198,31 @@
     <!-- Blog posts -->
     <url>
         <loc>https://project516.dev/blogs/09172026.html</loc>
-        <lastmod>2026-09-17</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://project516.dev/blogs/05292026.html</loc>
-        <lastmod>2026-05-29</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://project516.dev/blogs/04222026.html</loc>
-        <lastmod>2026-04-22</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://project516.dev/blogs/02212026.html</loc>
-        <lastmod>2026-02-21</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://project516.dev/blogs/12212025.html</loc>
-        <lastmod>2025-12-21</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.6</priority>
     </url>
@@ -240,7 +240,7 @@
     </url>
     <url>
         <loc>https://project516.dev/blogs/09302025.html</loc>
-        <lastmod>2025-09-30</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.6</priority>
     </url>
@@ -282,15 +282,29 @@
     </url>
     <url>
         <loc>https://project516.dev/blogs/01012025.html</loc>
-        <lastmod>2025-01-01</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://project516.dev/blogs/12312024.html</loc>
-        <lastmod>2024-12-31</lastmod>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>never</changefreq>
         <priority>0.6</priority>
+    </url>
+
+    <!-- Project sites served from their own repositories -->
+    <url>
+        <loc>https://project516.dev/ffmpeg.wasm/</loc>
+    </url>
+    <url>
+        <loc>https://project516.dev/ev3dev-apt/</loc>
+    </url>
+    <url>
+        <loc>https://project516.dev/clipplus-manager/</loc>
+    </url>
+    <url>
+        <loc>https://project516.dev/RaspberryPiGuide/</loc>
     </url>
 
 </urlset>
