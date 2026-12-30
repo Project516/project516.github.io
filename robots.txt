@@ -1,27 +1,5 @@
 # robots.txt for project516.dev
 
-# Google Search Engine Bot
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-# Google Image Bot
-User-agent: Googlebot-Image
-Allow: /
-
-# Bing Search Engine Bot
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 0
-
-# Yahoo Search Engine Bot
-User-agent: Slurp
-Allow: /
-
-# DuckDuckGo Search Engine Bot
-User-agent: DuckDuckBot
-Allow: /
-
 # AI assistants fetching a page a user asked for. Rules for the same agent are
 # combined across the file and Allow wins a tie (RFC 9309), so this overrides the
 # Disallow that Cloudflare prepends.
@@ -30,9 +8,7 @@ User-agent: Claude-User
 User-agent: Perplexity-User
 Allow: /
 
-# All other bots
 User-agent: *
 Allow: /
-Crawl-delay: 1
 
 Sitemap: https://project516.dev/sitemap.xml
