@@ -632,6 +632,7 @@ p {
     }
     .end {
         display: block;
+        justify-items: normal;
     }
     .end .view {
         height: 44svh;
